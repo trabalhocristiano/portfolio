@@ -2282,6 +2282,45 @@
         }
 
     </style>
+<style id="resume-fit">
+/* Currículo sempre inteiro na tela, sem rolagem */
+#resumeModal { overflow:hidden !important; align-items:flex-start !important; justify-content:center !important; padding:0 12px !important; --rs:1; --arm:72px; --ang:-11deg; }
+#resumeModal .resume-clapper { zoom:1 !important; margin-bottom:0 !important; }
+#resumeModal .resume-clapper-top { height:calc(var(--arm) * var(--rs)) !important; animation:rsOpen .7s cubic-bezier(.2,.75,.25,1) .35s both; }
+#resumeModal.is-closing .resume-clapper-top { animation:rsClose .45s cubic-bezier(.4,0,.2,1) forwards; }
+#resumeModal .resume-clapper-lower-strip { height:calc(18px * var(--rs)) !important; }
+#resumeModal .resume-close { top:calc((var(--arm) + 18px) * var(--rs) + 2px) !important; }
+#resumeModal .resume-clapper-body { padding:calc(30px * var(--rs)) 14px calc(14px * var(--rs)) !important; }
+#resumeModal .resume-info-block { padding-top:calc(9px * var(--rs)) !important; padding-bottom:calc(9px * var(--rs)) !important; }
+#resumeModal .resume-info-block p, #resumeModal .resume-sub-title { font-size:calc(13px * var(--rs)) !important; line-height:1.4 !important; margin-top:calc(2px * var(--rs)) !important; margin-bottom:calc(4px * var(--rs)) !important; }
+#resumeModal .resume-info-block.wide { min-height:0 !important; }
+#resumeModal .resume-certificate-btn { font-size:calc(11px * var(--rs)) !important; padding:calc(7px * var(--rs)) calc(9px * var(--rs)) !important; }
+@media (orientation:landscape) and (max-height:800px) {
+  #resumeModal { --arm:46px; --ang:-7deg; }
+  #resumeModal .resume-clapper-body { padding-top:calc(36px * var(--rs)) !important; }
+}
+@media (orientation:portrait) and (max-width:599px) {
+  #resumeModal .resume-close { top:calc((var(--arm) + 18px) * var(--rs) - 8px) !important; }
+  #resumeModal .resume-info-block h3 { font-size:10px !important; left:7px !important; top:4px !important; bottom:4px !important; text-align:center; }
+}
+@media (orientation:landscape) and (min-width:700px) and (min-height:450px) and (max-width:1400px) {
+  #resumeModal .resume-clapper { width:720px !important; }
+}
+@keyframes rsOpen { 0% { transform:rotate(0); } 55% { transform:rotate(calc(var(--ang) - 3deg)); } 100% { transform:rotate(var(--ang)); } }
+@keyframes rsClose { from { transform:rotate(var(--ang)); } to { transform:rotate(0); } }
+</style>
+<style id="tablet-size">
+/* Tablet (em pé e deitado): botões e arabescos maiores */
+@media (min-width:700px) and (min-height:600px) and (max-width:1400px) and (any-pointer:coarse),
+       (orientation:landscape) and (min-width:900px) and (min-height:450px) and (max-width:1400px) and (any-pointer:coarse) {
+  html body .btn-group, html body .btn-group.info-mode, html body .btn-group .info-submenu, html body .btn-group.info-mode .info-submenu { height:61.5px !important; min-height:61.5px !important; gap:18px !important; }
+  html body .btn-group .btn.icon-only-btn, html body .btn-group .info-submenu .btn.icon-only-btn { flex:0 0 61.5px !important; width:61.5px !important; min-width:61.5px !important; max-width:61.5px !important; height:61.5px !important; min-height:61.5px !important; }
+  html body .btn-group .btn.icon-only-btn i { font-size:25px !important; }
+  html body .btn-group .btn.icon-only-btn .btn-label { font-size:8.7px !important; }
+  html body .hero .bottom-arabesques svg { transform:translateY(28px) scale(.56); }
+  html body .hero .lower-arabesques svg { transform:translateY(-28px) scale(.56); }
+}
+</style>
 </head>
 <body>
     <!-- Vetor de Câmera de Cinema Branco ao Fundo -->
@@ -2509,6 +2548,7 @@
                     <section class="resume-info-block">
                         <h3>Formação</h3>
                         <p><strong>Bacharelado em Artes Visuais (cursando)</strong><br>Anhanguera</p>
+                        <p><strong>Ensino Médio Completo</strong><br>Univap</p>
                     </section>
                     <section class="resume-info-block">
                         <h3>Curso</h3>
@@ -4890,5 +4930,129 @@
     </div>
 
 
+<script id="resume-fit-js">
+/* Ajusta a proporção da claquete à altura da tela */
+(function () {
+    var modal = document.getElementById('resumeModal');
+    if (!modal) return;
+    var board = modal.querySelector('.resume-clapper');
+    function fit() {
+        if (!modal.classList.contains('is-open') || modal.classList.contains('is-closing')) return;
+        var angle = Math.abs(parseFloat(getComputedStyle(modal).getPropertyValue('--ang'))) * Math.PI / 180;
+        var height = modal.clientHeight, scale = 1, lift, total;
+        do {
+            modal.style.setProperty('--rs', scale);
+            lift = board.offsetWidth * Math.sin(angle) + 6;   /* espaço da haste aberta */
+            total = lift + board.offsetHeight + 10;
+            scale = Math.round((scale - 0.02) * 100) / 100;
+        } while (total > height && scale >= 0.5);
+        board.style.setProperty('margin-top', (lift + Math.max(0, (height - total) / 2)) + 'px', 'important');
+    }
+    new MutationObserver(fit).observe(modal, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', fit);
+    window.addEventListener('orientationchange', function () { setTimeout(fit, 250); });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
+<style id="folder-piano">
+/* Pastas de Projetos: deslizar o dedo como num piano */
+#albumModal .folder-summary { touch-action:none; -webkit-user-select:none; user-select:none; transition:transform .12s ease, background-color .12s ease, box-shadow .12s ease; }
+#albumModal .folder-summary.tecla-ativa { background:rgba(243,206,86,.18); box-shadow:inset 0 0 0 1px #f3ce56; transform:translateY(2px) scale(.99); }
+</style>
+<script id="folder-piano-js">
+(function () {
+    var keys = document.querySelectorAll('#albumModal .folder-summary');
+    var down = false, moved = false, x0 = 0, y0 = 0, lit = null;
+    function light(el) {
+        if (lit === el) return;
+        if (lit) lit.classList.remove('tecla-ativa');
+        lit = el;
+        if (lit) lit.classList.add('tecla-ativa');
+    }
+    function end() { down = false; light(null); }
+    keys.forEach(function (key) {
+        key.addEventListener('pointerdown', function (e) {
+            down = true; moved = false; x0 = e.clientX; y0 = e.clientY;
+            /* solta o dedo da primeira pasta para as outras também tocarem */
+            if (key.hasPointerCapture && key.hasPointerCapture(e.pointerId)) key.releasePointerCapture(e.pointerId);
+            light(key);
+        });
+        /* deslizar não abre pasta; só o toque simples abre */
+        key.addEventListener('click', function (e) { if (moved && e.detail) e.preventDefault(); moved = false; });
+    });
+    document.addEventListener('pointermove', function (e) {
+        if (!down) return;
+        if (Math.hypot(e.clientX - x0, e.clientY - y0) > 12) moved = true;
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        light(el && el.closest ? el.closest('#albumModal .folder-summary') : null);
+    }, { passive: true });
+    document.addEventListener('pointerup', end, { passive: true });
+    document.addEventListener('pointercancel', end, { passive: true });
+})();
+</script>
+<style id="home-piano">
+/* Botões do início: deslizar o dedo como num piano */
+.hero .btn-group .btn { touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-user-drag:none; }
+.hero .btn-group .btn.tecla-ativa { box-shadow:0 0 0 2px #f3ce56, 0 0 18px rgba(243,206,86,.55) !important; transform:translateY(3px) scale(.96) !important; }
+</style>
+<script id="home-piano-js">
+(function () {
+    var group = document.querySelector('.hero .btn-group');
+    if (!group) return;
+    var keys = Array.prototype.slice.call(group.querySelectorAll('.btn'));
+    var freqs = [261.63, 293.66, 329.63, 392.00];   /* Dó, Ré, Mi, Sol */
+    var down = false, moved = false, x0 = 0, y0 = 0, lit = null, ctx = null;
+    function pianoMode() { return !!group.closest('.piano-mode'); }   /* o modo piano já tem som próprio */
+    function play(key) {
+        var m = window.portfolioMusic, AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC || (m && m.isEnabled && !m.isEnabled())) return;
+        ctx = ctx || new AC();
+        if (ctx.state === 'suspended') ctx.resume().catch(function () {});
+        var siblings = Array.prototype.filter.call(key.parentNode.children, function (el) { return el.classList.contains('btn'); });
+        var f = freqs[siblings.indexOf(key) % freqs.length], t = ctx.currentTime;
+        [[1, .18, 1.2], [2, .06, .7], [3, .025, .45]].forEach(function (p) {
+            var o = ctx.createOscillator(), g = ctx.createGain();
+            o.frequency.value = f * p[0];
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(p[1], t + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + p[2]);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(t); o.stop(t + p[2] + 0.05);
+        });
+    }
+    function light(key) {
+        if (lit === key) return;
+        if (lit) lit.classList.remove('tecla-ativa');
+        lit = key;
+        if (lit) { lit.classList.add('tecla-ativa'); play(lit); }
+    }
+    function end() { down = false; light(null); }
+    keys.forEach(function (key) {
+        key.setAttribute('draggable', 'false');
+        key.addEventListener('pointerdown', function (e) {
+            moved = false;
+            if (pianoMode()) return;
+            down = true; x0 = e.clientX; y0 = e.clientY;
+            if (key.hasPointerCapture && key.hasPointerCapture(e.pointerId)) key.releasePointerCapture(e.pointerId);
+            light(key);
+        });
+    });
+    /* deslizar não abre nada; só o toque simples abre */
+    window.addEventListener('click', function (e) {
+        if (moved && e.detail && group.contains(e.target)) { e.preventDefault(); e.stopPropagation(); }
+        moved = false;
+    }, true);
+    document.addEventListener('pointermove', function (e) {
+        if (!down) return;
+        if (Math.hypot(e.clientX - x0, e.clientY - y0) > 12) moved = true;
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        el = el && el.closest ? el.closest('.btn') : null;
+        light(el && group.contains(el) ? el : null);
+    }, { passive: true });
+    document.addEventListener('pointerup', end, { passive: true });
+    document.addEventListener('pointercancel', end, { passive: true });
+})();
+</script>
 </body>
 </html>
