@@ -1365,6 +1365,8 @@
         .btn-group.info-mode > #openInfoBtn,
         .btn-group.info-mode > #openAlbumBtn,
         .btn-group.info-mode > #openResumeHomeBtn { display: none; }
+        /* Instagram e YouTube também somem no submenu (evita ficarem atrás de Contato e Currículo). */
+        .btn-group.info-mode > a.btn { display: none !important; }
         .info-submenu .btn {
             flex: 0 0 203.5px;
             min-width: 203.5px;
@@ -1713,7 +1715,7 @@
             white-space: nowrap;
             text-overflow: clip;
             font-size: 5.94px;
-            line-height: 1;
+            line-height: 1.5;
             font-weight: 600;
             letter-spacing: 0;
         }
@@ -1933,6 +1935,7 @@
 
         /* ===== GRAVADOR / PLAYER DE MIX (1-4, REC, PLAY) NA AREA DOS BOTOES INICIAIS ===== */
         .btn-group.mix-mode > a,
+        .btn-group.mix-mode > #openInfoBtn,
         .btn-group.mix-mode > #openAlbumBtn,
         .btn-group.mix-mode > #openResumeHomeBtn,
         .btn-group.mix-mode > .info-submenu {
@@ -2212,142 +2215,6 @@
 
     
 
-        /* Oculta botões e elementos de fundo atrás enquanto uma caixa de texto do Game está visível */
-        body.game-textbox-open .btn-group,
-        body.game-textbox-open .bottom-arabesques-float,
-        body.game-textbox-open .lower-arabesques-float,
-        body.game-textbox-open .drum-stage,
-        body.game-textbox-open .piano-stage,
-        body.game-textbox-open .bg-cinema-camera,
-        body.game-textbox-open .game-mode-indicator {
-            opacity: 0 !important;
-            visibility: hidden !important;
-            pointer-events: none !important;
-        }
-
-        /* Caixa de texto ao apertar Game */
-        .game-info-bubble {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            z-index: 40;
-            width: min(360px, calc(100vw - 28px));
-            padding: 1.15rem 2.35rem 1.15rem 1.15rem;
-            border-radius: 12px;
-            border: 1px solid rgba(243, 206, 86, 0.55);
-            background: rgba(18, 18, 21, 0.97);
-            color: var(--text-primary);
-            font-size: 0.9rem;
-            font-weight: 600;
-            line-height: 1.45;
-            text-align: center;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.82), 0 0 18px rgba(212, 175, 55, 0.22);
-            pointer-events: none;
-            opacity: 0;
-            visibility: hidden;
-            transform: translate(-50%, calc(-50% + 8px)) scale(0.96);
-            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
-        }
-        .game-info-bubble.is-visible {
-            pointer-events: auto;
-            opacity: 1;
-            visibility: visible;
-            transform: translate(-50%, -50%) scale(1);
-        }
-        .game-info-bubble::after,
-        .game-info-bubble::before {
-            display: none;
-        }
-        .game-bubble-close {
-            position: absolute;
-            top: 0.45rem;
-            right: 0.55rem;
-            width: 30px;
-            height: 30px;
-            border: none;
-            border-radius: 6px;
-            background: transparent;
-            color: #ffffff;
-            font-family: inherit;
-            font-size: 22px;
-            font-weight: 400;
-            line-height: 1;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.18s ease, color 0.18s ease;
-        }
-        .game-bubble-close:hover {
-            transform: scale(1.12);
-            color: var(--accent-hover);
-        }
-
-        /* Segunda caixa de texto ao fechar a primeira com o botão X */
-        .game-share-box {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            z-index: 41;
-            width: min(380px, calc(100vw - 28px));
-            padding: 1.25rem;
-            border-radius: 12px;
-            border: 1px solid rgba(243, 206, 86, 0.65);
-            background: rgba(18, 18, 21, 0.98);
-            color: var(--text-primary);
-            font-size: 0.92rem;
-            font-weight: 600;
-            line-height: 1.5;
-            text-align: center;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.86), 0 0 20px rgba(212, 175, 55, 0.24);
-            pointer-events: none;
-            opacity: 0;
-            visibility: hidden;
-            transform: translate(-50%, calc(-50% + 8px)) scale(0.96);
-            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
-        }
-        .game-share-box.is-visible {
-            pointer-events: auto;
-            opacity: 1;
-            visibility: visible;
-            transform: translate(-50%, -50%) scale(1);
-        }
-        .game-share-link-slot {
-            display: block;
-            margin-top: 0.75rem;
-            padding: 0.55rem 0.75rem;
-            border-radius: 8px;
-            border: 1px dashed rgba(243, 206, 86, 0.45);
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--accent-hover);
-            font-size: 0.82rem;
-            font-weight: 500;
-            word-break: break-all;
-        }
-        .game-share-link-slot a {
-            color: var(--accent-hover);
-            text-decoration: underline;
-        }
-        .game-share-action-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 0.72rem 1.25rem;
-            border-radius: 8px;
-            border: 1px solid rgba(243, 206, 86, 0.7);
-            background: rgba(243, 206, 86, 0.14);
-            color: var(--accent-hover);
-            font-family: inherit;
-            font-size: 0.92rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background-color 0.2s ease, transform 0.15s ease;
-        }
-        .game-share-action-btn:hover {
-            background: rgba(243, 206, 86, 0.26);
-            transform: scale(1.02);
-        }
     </style>
 </head>
 <body>
@@ -2460,8 +2327,7 @@
             </div>
             <a href="https://www.instagram.com/339887_____?dmpr=MXZ0cnE3Z2w2OTZrZg==" target="_blank" rel="noopener noreferrer" class="btn btn-outline icon-only-btn" aria-label="Instagram" title="Instagram"><i class="ph-fill ph-instagram-logo"></i><span class="btn-label">Instagram</span></a>
             <a href="https://youtube.com/@cristianomatheusedicao?si=XVbud9q3FKKsg9mf" target="_blank" rel="noopener noreferrer" class="btn btn-outline icon-only-btn" aria-label="YouTube" title="YouTube"><i class="ph-fill ph-youtube-logo"></i><span class="btn-label">YouTube</span></a>
-            <a href="mailto:email.trabalhocristiano@gmail.com" class="btn btn-outline icon-only-btn" aria-label="Contato" title="Contato"><i class="ph ph-envelope-simple"></i><span class="btn-label">Contato</span></a>
-            <button type="button" class="btn btn-outline icon-only-btn" id="openResumeHomeBtn" aria-label="Currículo" title="Currículo"><i class="ph ph-file-pdf"></i><span class="btn-label">Currículo</span></button>
+            <button type="button" class="btn btn-outline icon-only-btn" id="openInfoBtn" aria-label="Informacao" title="Informacao" aria-expanded="false" aria-controls="infoSubmenu"><i class="ph ph-info"></i><span class="btn-label">Informacao</span></button>
             
             <button type="button" id="openAlbumBtn" class="btn btn-outline icon-only-btn" aria-label="Projetos" title="Projetos"><i class="ph ph-folder-open"></i><span class="btn-label">Projetos</span></button>
             <button type="button" class="btn btn-outline icon-only-btn" id="instrumentsBtn" aria-label="Game" title="Game" aria-pressed="false"><i class="ph-fill ph-game-controller inst-icon" aria-hidden="true"></i><svg class="inst-x" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="btn-label">Game</span></button>
@@ -3674,9 +3540,9 @@
         const resumeHomeButton = document.getElementById('openResumeHomeBtn');
         const resumeModal = document.getElementById('resumeModal');
         const closeResumeButton = document.getElementById('closeResumeBtn');
-        if (!buttonGroup || !submenu || !modal || !viewer || !resumeButton || !resumeHomeButton || !resumeModal || !closeResumeButton) return;
+        if (!buttonGroup || !submenu) return;
         function closeResume() {
-            if (!resumeModal.classList.contains('is-open') || resumeModal.classList.contains('is-closing')) return;
+            if (!resumeModal || !resumeModal.classList.contains('is-open') || resumeModal.classList.contains('is-closing')) return;
             resumeModal.classList.add('is-closing');
             setTimeout(function () {
                 resumeModal.classList.remove('is-open', 'is-closing');
@@ -3685,13 +3551,17 @@
         }
         let returnToResumeAfterCertificate = false;
         function closeModal() {
+            if (!modal) return;
             modal.classList.remove('is-open'); modal.setAttribute('aria-hidden','true');
-            if (returnToResumeAfterCertificate) {
+            if (returnToResumeAfterCertificate && resumeModal) {
                 resumeModal.style.display = '';
                 returnToResumeAfterCertificate = false;
             }
         }
-        function closeImage() { viewer.classList.remove('is-open'); viewer.setAttribute('aria-hidden','true'); }
+        function closeImage() {
+            if (!viewer) return;
+            viewer.classList.remove('is-open'); viewer.setAttribute('aria-hidden','true');
+        }
         function closeInfo() {
             buttonGroup.classList.remove('info-mode');
             submenu.setAttribute('aria-hidden', 'true');
@@ -3702,7 +3572,7 @@
             submenu.setAttribute('aria-hidden', 'false');
             infoButton.setAttribute('aria-expanded', 'true');
         });
-        closeInfoButton.addEventListener('click', closeInfo);
+        if (closeInfoButton) closeInfoButton.addEventListener('click', closeInfo);
         // Contato: fecha o submenu antes de abrir o aplicativo de e-mail.
         const contactButton = submenu.querySelector('a[aria-label="Contato"]');
         const contactHomeButton = buttonGroup.querySelector(':scope > a[aria-label="Contato"]');
@@ -3768,10 +3638,10 @@
             resumeModal.setAttribute('aria-hidden','false');
             playCameraRecordSound();
         }
-        resumeButton.addEventListener('click', openResume);
+        if (resumeButton) resumeButton.addEventListener('click', openResume);
         if (resumeHomeButton) resumeHomeButton.addEventListener('click', openResume);
-        closeResumeButton.addEventListener('click', closeResume);
-        resumeModal.addEventListener('click', function (event) { if (event.target === resumeModal) closeResume(); });
+        if (closeResumeButton) closeResumeButton.addEventListener('click', closeResume);
+        if (resumeModal) resumeModal.addEventListener('click', function (event) { if (event.target === resumeModal) closeResume(); });
         /* Som de comemoração ao abrir Certificados: fanfarra + bumbo/prato + aplausos + brilho. */
         function buildCelebration(ctx, out, t0) {
             function noise(sec) {
@@ -3914,13 +3784,13 @@
             resumeModal.style.display = 'none';
             openCertificates();
         });
-        closeButton.addEventListener('click', closeModal);
-        modal.addEventListener('click', function (event) { if (event.target === modal) closeModal(); });
-        openCertificate.addEventListener('click', function () {
+        if (closeButton) closeButton.addEventListener('click', closeModal);
+        if (modal) modal.addEventListener('click', function (event) { if (event.target === modal) closeModal(); });
+        if (openCertificate && viewer) openCertificate.addEventListener('click', function () {
             viewer.classList.add('is-open'); viewer.setAttribute('aria-hidden','false');
         });
-        closeViewer.addEventListener('click', closeImage);
-        viewer.addEventListener('click', function (event) { if (event.target === viewer) closeImage(); });
+        if (closeViewer) closeViewer.addEventListener('click', closeImage);
+        if (viewer) viewer.addEventListener('click', function (event) { if (event.target === viewer) closeImage(); });
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape') {
                 const shouldReturnToResume = returnToResumeAfterCertificate;
@@ -4760,156 +4630,6 @@
         </div>
     </div>
 
-
-    <!-- Caixa de texto ao apertar Game (1ª caixa - agora apenas botão Compartilhar) -->
-    <div class="game-info-bubble" id="gameInfoBubble" role="dialog" aria-modal="false" aria-label="Compartilhar portfólio" aria-hidden="true" style="padding: 1.15rem;">
-        <button type="button" class="game-share-action-btn" id="sharePortfolioBtn">
-            <i class="ph-bold ph-share-network" aria-hidden="true"></i>
-            <span>Compartilhar</span>
-        </button>
-    </div>
-
-    <!-- Segunda caixa de texto -->
-    <div class="game-share-box" id="gameShareBox" role="dialog" aria-modal="false" aria-label="Aviso do Game" aria-hidden="true">
-        <div id="gameShareBoxMessage">Grave uma batida e envie este palco para um amigo continuar o som!</div>
-    </div>
-
-<script>
-(function () {
-    const PORTFOLIO_URL = 'https://trabalhocristiano.github.io/portfolio/';
-    window.PORTFOLIO_SHARE_LINK = PORTFOLIO_URL;
-
-    const instrumentsBtn = document.getElementById('instrumentsBtn');
-    const bubble = document.getElementById('gameInfoBubble');
-    const sharePortfolioBtn = document.getElementById('sharePortfolioBtn');
-    const shareBox = document.getElementById('gameShareBox');
-    const gameModal = document.getElementById('gamePlayersModal');
-    const onePlayerBtn = document.getElementById('chooseOnePlayerBtn');
-    const twoPlayersBtn = document.getElementById('chooseTwoPlayersBtn');
-    const closeGameModalBtn = document.getElementById('closeGamePlayersBtn');
-
-    if (!instrumentsBtn || !bubble || !shareBox) return;
-
-    let primaryTimer = null;
-    let shareBoxTimer = null;
-
-    function clearPrimaryTimer() {
-        if (primaryTimer !== null) {
-            clearTimeout(primaryTimer);
-            primaryTimer = null;
-        }
-    }
-
-    function clearShareBoxTimer() {
-        if (shareBoxTimer !== null) {
-            clearTimeout(shareBoxTimer);
-            shareBoxTimer = null;
-        }
-    }
-
-    function syncBackdropButtonsVisibility() {
-        const anyBoxOpen = bubble.classList.contains('is-visible') || shareBox.classList.contains('is-visible');
-        document.body.classList.toggle('game-textbox-open', anyBoxOpen);
-    }
-
-    function closePrimaryBubble() {
-        clearPrimaryTimer();
-        bubble.classList.remove('is-visible');
-        bubble.setAttribute('aria-hidden', 'true');
-        syncBackdropButtonsVisibility();
-    }
-
-    function openPrimaryBubble() {
-        clearPrimaryTimer();
-        closeShareBox(false);
-        bubble.classList.add('is-visible');
-        bubble.setAttribute('aria-hidden', 'false');
-        syncBackdropButtonsVisibility();
-
-        primaryTimer = setTimeout(function () {
-            primaryTimer = null;
-            closePrimaryBubble();
-        }, 1000);
-    }
-
-    function openShareBox() {
-        clearPrimaryTimer();
-        clearShareBoxTimer();
-        bubble.classList.remove('is-visible');
-        bubble.setAttribute('aria-hidden', 'true');
-        shareBox.classList.add('is-visible');
-        shareBox.setAttribute('aria-hidden', 'false');
-        syncBackdropButtonsVisibility();
-
-        shareBoxTimer = setTimeout(function () {
-            shareBoxTimer = null;
-            closeShareBox(true);
-        }, 5000);
-    }
-
-    function closeShareBox(restoreButtons) {
-        clearShareBoxTimer();
-        shareBox.classList.remove('is-visible');
-        shareBox.setAttribute('aria-hidden', 'true');
-        if (restoreButtons !== false) {
-            syncBackdropButtonsVisibility();
-        }
-    }
-
-    if (sharePortfolioBtn) {
-        sharePortfolioBtn.addEventListener('click', async function (e) {
-            e.stopPropagation();
-
-            if (navigator.share) {
-                try {
-                    await navigator.share({
-                        title: 'Portfólio',
-                        url: PORTFOLIO_URL
-                    });
-                } catch (err) {
-                    // Cancelado pelo usuário
-                }
-            } else if (navigator.clipboard) {
-                await navigator.clipboard.writeText(PORTFOLIO_URL);
-                const label = sharePortfolioBtn.querySelector('span');
-                if (label) {
-                    label.textContent = 'Link copiado!';
-                    setTimeout(function () {
-                        label.textContent = 'Compartilhar';
-                    }, 2000);
-                }
-            }
-        });
-    }
-
-    instrumentsBtn.addEventListener('click', function () {
-        const wasActive = instrumentsBtn.getAttribute('aria-pressed') === 'true';
-        if (wasActive) {
-            closePrimaryBubble();
-            openShareBox();
-        } else if (!gameModal || !gameModal.classList.contains('is-open')) {
-            openPrimaryBubble();
-        }
-    });
-
-    if (onePlayerBtn) {
-        onePlayerBtn.addEventListener('click', openPrimaryBubble);
-    }
-    if (twoPlayersBtn) {
-        twoPlayersBtn.addEventListener('click', openPrimaryBubble);
-    }
-    if (closeGameModalBtn) {
-        closeGameModalBtn.addEventListener('click', function () {
-            closePrimaryBubble();
-            closeShareBox(true);
-        });
-    }
-
-
-
-    syncBackdropButtonsVisibility();
-})();
-</script>
 
 </body>
 </html>
