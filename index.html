@@ -1793,7 +1793,9 @@
         }
         .drum-stage.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
         @media (orientation: landscape) and (max-height: 520px) {
-            .drum-stage { grid-template-columns: repeat(12, 1fr); }
+            .drum-stage { height: var(--avail, 40vh); gap: 3px; }
+            .drum-pad { border-radius: 6px; padding: 2px; }
+            .btn-group.mix-mode ~ .lower-arabesques-float .lower-arabesques { visibility: hidden; }
         }
         .drum-pad {
             display: flex;
@@ -2378,24 +2380,24 @@
         <button type="button" class="drum-pad" data-kit="acoustic" data-sound="snare2" aria-label="Tom acústica"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="6" rx="8" ry="3"/><path d="M8 6v12c0 4 16 4 16 0V6"/></svg></button>
         <button type="button" class="drum-pad" data-kit="acoustic" data-sound="crash" aria-label="Prato de ataque acústica"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="12" r="10"/><circle cx="16" cy="12" r="6"/><circle cx="16" cy="12" r="1.5"/></svg></button>
         <button type="button" class="drum-pad" data-kit="acoustic" data-sound="ride" aria-label="Prato de condução acústica"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="12" r="10"/><circle cx="16" cy="12" r="4" fill="currentColor"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="orchestra" data-sound="kick1" aria-label="Bumbo grave de orquestra"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="11" r="10"/><circle cx="16" cy="11" r="3" fill="currentColor"/><path d="M8 18l-3 5M24 18l3 5"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="orchestra" data-sound="kick2" aria-label="Bumbo médio de orquestra"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="11" r="8"/><circle cx="16" cy="11" r="2"/><path d="M10 17l-3 5M22 17l3 5"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="orchestra" data-sound="snare1" aria-label="Caixa de orquestra"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="9" rx="11" ry="4"/><path d="M5 9v6c0 5 22 5 22 0V9M11 13v6M21 13v6"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="orchestra" data-sound="snare2" aria-label="Tom de orquestra"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="6" rx="8" ry="3"/><path d="M8 6v12c0 4 16 4 16 0V6"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="orchestra" data-sound="crash" aria-label="Prato de ataque de orquestra"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="12" r="10"/><circle cx="16" cy="12" r="6"/><circle cx="16" cy="12" r="1.5"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="orchestra" data-sound="ride" aria-label="Prato de condução de orquestra"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="12" r="10"/><circle cx="16" cy="12" r="4" fill="currentColor"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="rock" data-sound="kick1" aria-label="Bumbo grave de rock"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="11" r="10"/><circle cx="16" cy="11" r="3" fill="currentColor"/><path d="M8 18l-3 5M24 18l3 5"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="rock" data-sound="kick2" aria-label="Bumbo médio de rock"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="11" r="8"/><circle cx="16" cy="11" r="2"/><path d="M10 17l-3 5M22 17l3 5"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="rock" data-sound="snare1" aria-label="Caixa de rock"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="9" rx="11" ry="4"/><path d="M5 9v6c0 5 22 5 22 0V9M11 13v6M21 13v6"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="rock" data-sound="snare2" aria-label="Tom de rock"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="6" rx="8" ry="3"/><path d="M8 6v12c0 4 16 4 16 0V6"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="rock" data-sound="crash" aria-label="Prato de ataque de rock"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="12" r="10"/><circle cx="16" cy="12" r="6"/><circle cx="16" cy="12" r="1.5"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="rock" data-sound="ride" aria-label="Prato de condução de rock"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="12" r="10"/><circle cx="16" cy="12" r="4" fill="currentColor"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="jazz" data-sound="kick1" aria-label="Bumbo grave de jazz"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="11" r="10"/><circle cx="16" cy="11" r="3" fill="currentColor"/><path d="M8 18l-3 5M24 18l3 5"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="jazz" data-sound="kick2" aria-label="Bumbo médio de jazz"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="11" r="8"/><circle cx="16" cy="11" r="2"/><path d="M10 17l-3 5M22 17l3 5"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="jazz" data-sound="snare1" aria-label="Caixa de jazz"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="9" rx="11" ry="4"/><path d="M5 9v6c0 5 22 5 22 0V9M11 13v6M21 13v6"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="jazz" data-sound="snare2" aria-label="Tom de jazz"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="6" rx="8" ry="3"/><path d="M8 6v12c0 4 16 4 16 0V6"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="jazz" data-sound="crash" aria-label="Prato de ataque de jazz"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="12" r="10"/><circle cx="16" cy="12" r="6"/><circle cx="16" cy="12" r="1.5"/></svg></button>
-        <button type="button" class="drum-pad" data-kit="jazz" data-sound="ride" aria-label="Prato de condução de jazz"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="12" r="10"/><circle cx="16" cy="12" r="4" fill="currentColor"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="orchestra" data-sound="kick1" aria-label="Bumbo grave de orquestra"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="6" rx="13" ry="2.5"/><path d="M3 6c0 8 5.2 12 13 12s13-4 13-12"/><path d="M12 17l-3 6M20 17l3 6M16 18v5"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="orchestra" data-sound="kick2" aria-label="Bumbo médio de orquestra"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="6" rx="10.5" ry="2.5"/><path d="M5.5 6c0 8 4.2 12 10.5 12s10.5-4 10.5-12"/><path d="M12 17l-3 6M20 17l3 6M16 18v5"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="orchestra" data-sound="snare1" aria-label="Caixa de orquestra"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="6" rx="10" ry="3"/><path d="M6 6v4c0 2 4 3 10 3s10-1 10-3V6"/><path d="M16 13v5M16 18l-6 5M16 18l6 5"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="orchestra" data-sound="snare2" aria-label="Tom de orquestra"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="6" rx="8" ry="2.5"/><path d="M8 6c0 8 3.2 12 8 12s8-4 8-12"/><path d="M12 17l-3 6M20 17l3 6M16 18v5"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="orchestra" data-sound="crash" aria-label="Prato de ataque de orquestra"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="11" cy="12" rx="5" ry="10"/><ellipse cx="21" cy="12" rx="5" ry="10"/><path d="M6 12H2M26 12h4"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="orchestra" data-sound="ride" aria-label="Prato de condução de orquestra"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 23V2h26v21M10 2l3 4M22 2l-3 4"/><circle cx="16" cy="13" r="8"/><circle cx="16" cy="13" r="2.5" fill="currentColor"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="rock" data-sound="kick1" aria-label="Bumbo grave de rock"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="12" r="10.5"/><path d="M18 5l-6 8h4l-2 6 6-8h-4z"/><path d="M8 20l-3 3M24 20l3 3"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="rock" data-sound="kick2" aria-label="Bumbo médio de rock"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="12" r="9"/><path d="M16 6.5l1.6 3.6 3.9.4-2.9 2.6.8 3.9-3.4-2-3.4 2 .8-3.9-2.9-2.6 3.9-.4z"/><path d="M9 19l-3 4M23 19l3 4"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="rock" data-sound="snare1" aria-label="Caixa de rock"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="11" rx="11" ry="3.5"/><path d="M5 11v8c0 2 5 3.500 11 3.500s11-1.500 11-3.500v-8"/><path d="M7 1l14 9M25 1l-14 9"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="rock" data-sound="snare2" aria-label="Tom de rock"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="5" rx="9" ry="3"/><path d="M7 5v11c0 2 4 3 9 3s9-1 9-3V5M8 15l-3 8M24 15l3 8M16 19v4"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="rock" data-sound="crash" aria-label="Prato de ataque de rock"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11L27 4"/><path d="M15 8v15M15 19l-5 4M15 19l5 4"/><path d="M28 9l3 1M26 12l2 3M5 5L3 2"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="rock" data-sound="ride" aria-label="Prato de condução de rock"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="10" rx="14" ry="3.5"/><path d="M11 9c0-6 10-6 10 0"/><path d="M16 14v9M16 19l-5 4M16 19l5 4"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="jazz" data-sound="kick1" aria-label="Bumbo grave de jazz"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="12" r="8.5"/><circle cx="16" cy="12" r="3"/><path d="M10 18l-4 5M22 18l4 5"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="jazz" data-sound="kick2" aria-label="Bumbo médio de jazz"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="13" r="6.5"/><circle cx="16" cy="13" r="1.5" fill="currentColor"/><path d="M11.500 18l-3 5M20.500 18l3 5"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="jazz" data-sound="snare1" aria-label="Caixa de jazz"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22l9-7M12 15L19 3M12 15l12-9M12 15l15-4M12 15l9-11M12 15l15-7"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="jazz" data-sound="snare2" aria-label="Tom de jazz"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="7" rx="8" ry="3"/><path d="M8 7v5c0 1.500 3 3 8 3s8-1.500 8-3V7M16 15v4M16 19l-6 4M16 19l6 4"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="jazz" data-sound="crash" aria-label="Prato de ataque de jazz"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8c6-3 18-3 24 0"/><path d="M16 6v17M16 18l-6 5M16 18l6 5"/></svg></button>
+        <button type="button" class="drum-pad" data-kit="jazz" data-sound="ride" aria-label="Prato de condução de jazz"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="16" cy="14" rx="13" ry="3"/><path d="M5 2l13 10"/><circle cx="19" cy="13" r="1.6" fill="currentColor"/><path d="M16 17v6M25 3v4M23 5h4"/></svg></button>
     </div>
 
     <!-- Piano (controle de cima) -->
@@ -3868,12 +3870,19 @@
         const mainKick = stage.querySelector('[data-kit="acoustic"][data-sound="kick1"]');
         let ctx = null, noise = null, master = null;
 
+        function softLimiter() {
+            const c = ctx.createDynamicsCompressor();
+            c.threshold.value = -10; c.knee.value = 8; c.ratio.value = 6;
+            c.attack.value = 0.003; c.release.value = 0.2;
+            return c;
+        }
+
         function audio() {
             const shared = window.portfolioMixBus && window.portfolioMixBus.getAudio ? window.portfolioMixBus.getAudio() : null;
             if (shared && shared.ctx) {
                 ctx = shared.ctx;
                 if (!master) {
-                    master = ctx.createDynamicsCompressor(); /* evita distorcao com varios sons juntos */
+                    master = softLimiter(); /* evita distorcao com varios sons juntos */
                     master.connect(shared.destination);
                 }
                 if (ctx.state === 'suspended') ctx.resume();
@@ -3883,115 +3892,297 @@
             if (!AC) return null;
             if (!ctx) {
                 ctx = new AC();
-                master = ctx.createDynamicsCompressor(); /* evita distorcao com varios sons juntos */
+                master = softLimiter(); /* evita distorcao com varios sons juntos */
                 master.connect(ctx.destination);
             }
             if (ctx.state === 'suspended') ctx.resume();
             return ctx;
         }
 
-        function envelope(peak, start, duration) {
-            const g = ctx.createGain();
-            g.gain.setValueAtTime(peak, start);
-            g.gain.exponentialRampToValueAtTime(0.001, start + duration);
-            g.connect(master);
-            return g;
+        /* ===== BATERIA: cada peça é calculada como um instrumento real
+           (modos da pele/metal + ruído de baqueta e esteira) e tocada numa sala ===== */
+        function random(seed) {
+            return function () {
+                seed = (seed + 0x6D2B79F5) | 0;
+                let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+                t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
         }
 
-        function tone(type, from, to, sweep, peak, duration) {
-            const t = ctx.currentTime;
-            const osc = ctx.createOscillator();
-            osc.type = type;
-            osc.frequency.setValueAtTime(from, t);
-            if (to !== from) osc.frequency.exponentialRampToValueAtTime(to, t + sweep);
-            osc.connect(envelope(peak, t, duration));
-            osc.start(t);
-            osc.stop(t + duration + 0.02);
-        }
-
-        /* ruído filtrado: esteira, pele, baqueta e metal dos pratos */
-        function hiss(filterType, freq, peak, duration, q) {
-            if (!noise) {
-                noise = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
-                const d = noise.getChannelData(0);
-                for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        /* um modo de vibração; t60 = tempo até sumir; drop = afinação que cai no ataque */
+        function mode(d, sr, freq, amp, t60, o) {
+            o = o || {};
+            const step = 2 * Math.PI / sr, decay = Math.exp(-6.9 / (t60 * sr));
+            const attack = (o.attack || 0.0008) * sr, tau = (o.tau || 0.03) * sr;
+            let phase = o.phase || 0, env = amp, bend = (o.drop || 1) - 1;
+            const fall = Math.exp(-1 / tau);
+            const len = Math.min(d.length, Math.ceil(t60 * 1.2 * sr));
+            for (let i = 0; i < len; i++) {
+                phase += step * freq * (1 + bend);
+                d[i] += Math.sin(phase) * env * (i < attack ? i / attack : 1);
+                env *= decay;
+                bend *= fall;
             }
-            const t = ctx.currentTime;
-            const src = ctx.createBufferSource();
-            const filter = ctx.createBiquadFilter();
-            src.buffer = noise;
-            filter.type = filterType;
-            filter.frequency.value = freq;
-            if (q) filter.Q.value = q;
-            src.connect(filter).connect(envelope(peak, t, duration));
-            src.start(t, Math.random());
-            src.stop(t + duration + 0.02);
         }
 
-        /* peças: f = afinação, len = duração */
-        function kick(f, len) {
-            tone('sine', f * 2.4, f, 0.06, 1, len);
-            tone('sine', f * 3.6, f * 1.6, 0.05, 0.25, len * 0.5);
-            hiss('lowpass', 1800, 0.45, 0.025);
+        function biquad(type, freq, q, sr) {
+            const w = 2 * Math.PI * Math.min(freq, sr * 0.45) / sr, cos = Math.cos(w), al = Math.sin(w) / (2 * q);
+            let b0, b1, b2;
+            if (type === 'lp') { b0 = (1 - cos) / 2; b1 = 1 - cos; b2 = b0; }
+            else if (type === 'hp') { b0 = (1 + cos) / 2; b1 = -(1 + cos); b2 = b0; }
+            else { b0 = al; b1 = 0; b2 = -al; }
+            const a0 = 1 + al, a1 = -2 * cos, a2 = 1 - al;
+            let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+            return function (x) {
+                const y = (b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2) / a0;
+                x2 = x1; x1 = x; y2 = y1; y1 = y;
+                return y;
+            };
         }
-        function snare(f, wires, len) {
-            tone('sine', f * 1.4, f, 0.04, 0.55, len * 0.6);
-            tone('sine', f * 1.9, f * 1.59, 0.04, 0.25, len * 0.45);
-            hiss('highpass', wires, 0.45, len);
-            hiss('bandpass', wires * 2, 0.35, len * 0.7, 0.8);
+
+        function rustle(d, sr, rnd, amp, t60, o) {
+            const hp = o.hp ? biquad('hp', o.hp, 0.7, sr) : null;
+            const lp = o.lp ? biquad('lp', o.lp, 0.7, sr) : null;
+            const bp = o.bp ? biquad('bp', o.bp, o.q || 1, sr) : null;
+            const decay = Math.exp(-6.9 / (t60 * sr)), attack = (o.attack || 0.0005) * sr;
+            let env = amp;
+            const len = Math.min(d.length, Math.ceil(t60 * 1.2 * sr + attack));
+            for (let i = 0; i < len; i++) {
+                let x = rnd() * 2 - 1;
+                if (hp) x = hp(x);
+                if (lp) x = lp(x);
+                if (bp) x = bp(x);
+                d[i] += x * env * (i < attack ? i / attack : 1);
+                if (i >= attack) env *= decay;
+            }
         }
-        function tom(f, len) {
-            tone('sine', f * 1.35, f, 0.12, 0.85, len);
-            tone('sine', f * 2.1, f * 1.59, 0.1, 0.2, len * 0.5);
-            hiss('lowpass', f * 9, 0.3, 0.05);
-        }
-        function cymbal(base, peak, len) {
-            [1, 1.47, 2.09, 2.83].forEach(function (r, i) {
-                hiss('bandpass', base * r, peak * (1 - i * 0.12), len * (1 - i * 0.15), 3.5);
+
+        /* pele de tambor: proporções de uma membrana circular */
+        function skin(d, sr, f, t60, amps, o) {
+            [1, 1.59, 2.14, 2.30, 2.65, 2.92].forEach(function (ratio, i) {
+                if (amps[i]) mode(d, sr, f * ratio, amps[i], t60 / (1 + i * 0.55), o);
             });
-            hiss('highpass', base * 1.8, peak * 0.5, len * 0.8);
-            hiss('highpass', 6000, peak * 0.6, 0.04);
         }
 
+        /* prato: muitos parciais sem relação harmônica */
+        function metal(d, sr, rnd, o) {
+            for (let i = 0; i < o.n; i++) {
+                const f = o.lo * Math.pow(o.hi / o.lo, rnd());
+                const t60 = o.t60 * Math.pow(o.lo / f, o.damp || 0.3) * (0.6 + rnd() * 0.8);
+                mode(d, sr, f, (0.4 + rnd()) / Math.sqrt(o.n), t60, { phase: rnd() * 6.28, attack: o.attack });
+            }
+        }
+
+        /* [duração, volume, receita] */
         const kits = {
+            /* acústica: estúdio, seca e natural */
             acoustic: {
-                crash:  function () { cymbal(3200, 0.55, 1.7); },
-                snare1: function () { snare(200, 1800, 0.2); },
-                snare2: function () { tom(130, 0.4); },
-                ride:   function () { cymbal(1900, 0.6, 0.7); },
-                kick1:  function () { kick(45, 0.8); },
-                kick2:  function () { kick(68, 0.3); }
+                kick1: [0.7, 0.95, function (d, sr, rnd) {
+                    skin(d, sr, 55, 0.5, [1, 0.25, 0.1], { drop: 1.9, tau: 0.018 });
+                    rustle(d, sr, rnd, 0.5, 0.03, { bp: 2600, q: 0.8 });
+                }],
+                kick2: [0.45, 0.85, function (d, sr, rnd) {
+                    skin(d, sr, 82, 0.28, [1, 0.4, 0.2], { drop: 1.5, tau: 0.015 });
+                    rustle(d, sr, rnd, 0.6, 0.025, { bp: 3200, q: 0.8 });
+                }],
+                snare1: [0.5, 0.8, function (d, sr, rnd) {
+                    skin(d, sr, 185, 0.18, [0.7, 0.45, 0.25, 0.2], { drop: 1.15, tau: 0.01 });
+                    rustle(d, sr, rnd, 0.55, 0.28, { hp: 1800, lp: 9000 });
+                    rustle(d, sr, rnd, 0.6, 0.03, { hp: 3000 });
+                }],
+                snare2: [0.8, 0.85, function (d, sr, rnd) {
+                    skin(d, sr, 130, 0.6, [1, 0.4, 0.2, 0.12], { drop: 1.25, tau: 0.04 });
+                    rustle(d, sr, rnd, 0.3, 0.05, { bp: 1500, q: 0.7 });
+                }],
+                crash: [2.4, 0.6, function (d, sr, rnd) {
+                    metal(d, sr, rnd, { n: 70, lo: 320, hi: 11000, t60: 2.4 });
+                    rustle(d, sr, rnd, 0.7, 1.5, { hp: 4500, attack: 0.004 });
+                }],
+                ride: [2, 0.55, function (d, sr, rnd) {
+                    metal(d, sr, rnd, { n: 45, lo: 450, hi: 9000, t60: 1.6 });
+                    [523, 1244, 2093].forEach(function (f, i) { mode(d, sr, f, 0.35 - i * 0.07, 1.4); });
+                    rustle(d, sr, rnd, 0.6, 0.04, { hp: 5000 });
+                }]
             },
-            /* orquestra: tímpanos, caixa de concerto, prato e gongo */
+            /* orquestra: tímpanos afinados, caixa de concerto, pratos de choque e gongo, em sala de concerto */
             orchestra: {
-                crash:  function () { cymbal(2600, 0.55, 2.6); },
-                snare1: function () { snare(240, 2400, 0.35); },
-                kick1:  function () { tom(73, 1.4); },
-                kick2:  function () { tom(110, 1.2); },
-                snare2: function () { tom(165, 1); },
-                ride:   function () { [98, 147.5, 233, 311, 419].forEach(function (f, i) { tone('sine', f, f * 0.99, 1.5, 0.28 - i * 0.04, 2.6); }); hiss('lowpass', 900, 0.25, 1.2); }
+                kick1: [2.6, 0.9, function (d, sr, rnd) { timpani(d, sr, rnd, 73.4, 2.4); }],
+                kick2: [2.2, 0.85, function (d, sr, rnd) { timpani(d, sr, rnd, 110, 2); }],
+                snare2: [1.8, 0.8, function (d, sr, rnd) { timpani(d, sr, rnd, 164.8, 1.6); }],
+                snare1: [0.9, 0.7, function (d, sr, rnd) {
+                    /* apojatura: dois toques leves antes do golpe */
+                    [[0, 0.3], [0.035, 0.4], [0.075, 1]].forEach(function (h) {
+                        const part = d.subarray(Math.floor(h[0] * sr));
+                        const hit = new Float32Array(part.length);
+                        skin(hit, sr, 260, 0.12, [0.5, 0.3, 0.2], {});
+                        rustle(hit, sr, rnd, 0.7, h[1] === 1 ? 0.45 : 0.06, { hp: 3000, lp: 11000 });
+                        for (let i = 0; i < hit.length; i++) part[i] += hit[i] * h[1];
+                    });
+                }],
+                crash: [3.6, 0.65, function (d, sr, rnd) {
+                    metal(d, sr, rnd, { n: 90, lo: 250, hi: 12000, t60: 3.6, damp: 0.2, attack: 0.012 });
+                    rustle(d, sr, rnd, 0.8, 2.6, { hp: 3000, attack: 0.02 });
+                }],
+                ride: [4.5, 0.75, function (d, sr, rnd) {
+                    [87, 112, 141, 179, 231, 288].forEach(function (f, i) {
+                        mode(d, sr, f, 0.6 - i * 0.07, 4.5 - i * 0.3, { attack: 0.01 + i * 0.02 });
+                        mode(d, sr, f * 1.012, 0.3 - i * 0.03, 4 - i * 0.3, { attack: 0.02 });
+                    });
+                    metal(d, sr, rnd, { n: 50, lo: 350, hi: 3500, t60: 3.5, attack: 0.35 });
+                    rustle(d, sr, rnd, 0.8, 0.12, { lp: 700 });
+                }]
             },
-            /* rock: afinação grave e encorpada */
+            /* rock: pesada, grave, com estalo forte */
             rock: {
-                crash:  function () { cymbal(2400, 0.7, 2); },
-                snare1: function () { snare(165, 1200, 0.3); },
-                snare2: function () { tom(98, 0.6); },
-                ride:   function () { cymbal(1400, 0.65, 1); },
-                kick1:  function () { kick(40, 0.7); },
-                kick2:  function () { kick(55, 0.45); }
+                kick1: [0.8, 1, function (d, sr, rnd) {
+                    skin(d, sr, 45, 0.65, [1.2, 0.3], { drop: 2.8, tau: 0.022 });
+                    rustle(d, sr, rnd, 1, 0.018, { bp: 4200, q: 1.2 });
+                    drive(d, 2.2);
+                }],
+                kick2: [0.6, 0.95, function (d, sr, rnd) {
+                    skin(d, sr, 62, 0.42, [1.1, 0.4, 0.2], { drop: 2.2, tau: 0.018 });
+                    rustle(d, sr, rnd, 0.9, 0.02, { bp: 3800, q: 1.2 });
+                    drive(d, 1.8);
+                }],
+                snare1: [0.8, 0.95, function (d, sr, rnd) {
+                    skin(d, sr, 158, 0.32, [1.1, 0.6, 0.3, 0.25, 0.2], { drop: 1.35, tau: 0.012 });
+                    rustle(d, sr, rnd, 0.8, 0.45, { hp: 900, lp: 7000 });
+                    rustle(d, sr, rnd, 1.1, 0.025, { hp: 2000 });
+                    drive(d, 2);
+                }],
+                snare2: [1.2, 0.95, function (d, sr, rnd) {
+                    skin(d, sr, 88, 1, [1.2, 0.5, 0.3, 0.2], { drop: 1.5, tau: 0.06 });
+                    rustle(d, sr, rnd, 0.5, 0.05, { bp: 2200, q: 0.8 });
+                    drive(d, 1.6);
+                }],
+                crash: [2.8, 0.75, function (d, sr, rnd) {
+                    metal(d, sr, rnd, { n: 80, lo: 220, hi: 10000, t60: 2.6, damp: 0.25 });
+                    rustle(d, sr, rnd, 1.2, 1.9, { hp: 2500 });
+                    drive(d, 1.5);
+                }],
+                ride: [2.2, 0.65, function (d, sr, rnd) {
+                    /* cúpula do prato: som de sino */
+                    [830, 1372, 2210, 2890, 3940, 5320].forEach(function (f, i) { mode(d, sr, f, 0.5 - i * 0.06, 2 - i * 0.2); });
+                    metal(d, sr, rnd, { n: 25, lo: 900, hi: 9000, t60: 1 });
+                    rustle(d, sr, rnd, 0.5, 0.03, { hp: 4000 });
+                }]
             },
-            /* jazz: afinação aguda e toque leve */
+            /* jazz: toque leve, peles agudas, vassourinha */
             jazz: {
-                crash:  function () { cymbal(4200, 0.35, 1.4); },
-                snare1: function () { hiss('bandpass', 3500, 0.35, 0.35, 0.7); },   /* vassourinha */
-                snare2: function () { tom(196, 0.35); },
-                ride:   function () { cymbal(3000, 0.3, 1.2); },
-                kick1:  function () { kick(65, 0.35); },
-                kick2:  function () { kick(90, 0.22); }
+                kick1: [0.8, 0.75, function (d, sr, rnd) {
+                    skin(d, sr, 76, 0.6, [1, 0.5, 0.25], { drop: 1.12, tau: 0.03, attack: 0.006 });
+                    rustle(d, sr, rnd, 0.25, 0.05, { lp: 900 });
+                }],
+                kick2: [0.55, 0.7, function (d, sr, rnd) {
+                    skin(d, sr, 112, 0.4, [1, 0.55, 0.3], { drop: 1.08, tau: 0.02, attack: 0.004 });
+                    rustle(d, sr, rnd, 0.3, 0.035, { lp: 1400 });
+                }],
+                snare1: [0.8, 0.55, function (d, sr, rnd) {
+                    rustle(d, sr, rnd, 1, 0.4, { bp: 3200, q: 0.6, attack: 0.09 });
+                    rustle(d, sr, rnd, 0.35, 0.08, { hp: 5000 });
+                    skin(d, sr, 210, 0.1, [0.12, 0.08], {});
+                }],
+                snare2: [0.8, 0.7, function (d, sr, rnd) {
+                    skin(d, sr, 215, 0.6, [1, 0.3, 0.12], { drop: 1.08, tau: 0.03 });
+                    rustle(d, sr, rnd, 0.15, 0.04, { bp: 2000, q: 1 });
+                }],
+                crash: [2, 0.42, function (d, sr, rnd) {
+                    metal(d, sr, rnd, { n: 55, lo: 600, hi: 12000, t60: 1.8, attack: 0.006 });
+                    rustle(d, sr, rnd, 0.35, 0.9, { hp: 6500, attack: 0.008 });
+                }],
+                ride: [3, 0.45, function (d, sr, rnd) {
+                    [392, 988, 1661, 2486, 3729, 4978].forEach(function (f, i) {
+                        mode(d, sr, f, 0.5 - i * 0.05, 2.6 - i * 0.25);
+                        mode(d, sr, f * 1.004, 0.25 - i * 0.03, 2.2 - i * 0.2);
+                    });
+                    metal(d, sr, rnd, { n: 30, lo: 2500, hi: 11000, t60: 1.6 });
+                    rustle(d, sr, rnd, 0.45, 0.025, { hp: 6000 });
+                }]
             }
         };
+
+        function timpani(d, sr, rnd, f, t60) {
+            [1, 1.5, 1.99, 2.44, 2.89].forEach(function (ratio, i) {
+                mode(d, sr, f * ratio, [1, 0.6, 0.4, 0.25, 0.15][i], t60 / (1 + i * 0.4), { drop: 1.03, tau: 0.08 });
+            });
+            rustle(d, sr, rnd, 0.6, 0.09, { lp: 600 });
+        }
+
+        /* saturação leve, de microfone "no talo" */
+        function drive(d, amount) {
+            let max = 0;
+            for (let i = 0; i < d.length; i++) max = Math.max(max, Math.abs(d[i]));
+            if (!max) return;
+            for (let i = 0; i < d.length; i++) d[i] = Math.tanh(d[i] / max * amount);
+        }
+
+        const cache = {};
+        function sample(kit, sound) {
+            const key = kit + '-' + sound;
+            if (cache[key]) return cache[key];
+            const spec = kits[kit][sound], sr = ctx.sampleRate;
+            const buffer = ctx.createBuffer(1, Math.ceil(spec[0] * sr), sr);
+            const d = buffer.getChannelData(0);
+            spec[2](d, sr, random(7 + key.split('').reduce(function (a, c) { return a * 31 + c.charCodeAt(0) | 0; }, 0)));
+            let max = 0;
+            for (let i = 0; i < d.length; i++) max = Math.max(max, Math.abs(d[i]));
+            const fade = Math.floor(sr * 0.03);
+            for (let i = 0; i < d.length; i++) d[i] *= spec[1] / (max || 1) * Math.min(1, (d.length - i) / fade);
+            cache[key] = buffer;
+            return buffer;
+        }
+
+        /* ambiente de cada kit: [duração da reverberação, quantidade] */
+        const rooms = { acoustic: [0.45, 0.12], orchestra: [2.4, 0.32], rock: [1.1, 0.22], jazz: [0.8, 0.16] };
+        const sends = {};
+        function room(kit) {
+            if (sends[kit]) return sends[kit];
+            const sr = ctx.sampleRate, size = rooms[kit][0];
+            const impulse = ctx.createBuffer(2, Math.ceil(sr * size), sr);
+            for (let c = 0; c < 2; c++) {
+                const d = impulse.getChannelData(c);
+                rustle(d, sr, random(100 + c), 1, size, { lp: 6000, attack: 0.008 });
+            }
+            const reverb = ctx.createConvolver();
+            const level = ctx.createGain();
+            reverb.buffer = impulse;
+            level.gain.value = rooms[kit][1];
+            level.connect(reverb).connect(master);
+            sends[kit] = level;
+            return level;
+        }
+
+        /* prepara os sons aos poucos, para o primeiro toque não atrasar */
+        let warmed = false;
+        function warmUp() {
+            if (warmed || !audio()) return;
+            warmed = true;
+            const queue = [];
+            Object.keys(kits).forEach(function (kit) {
+                Object.keys(kits[kit]).forEach(function (sound) { queue.push([kit, sound]); });
+            });
+            (function next() {
+                const item = queue.shift();
+                if (!item) return;
+                sample(item[0], item[1]);
+                setTimeout(next, 30);
+            })();
+        }
+
         function play(pad) {
-            if (audio()) kits[pad.dataset.kit][pad.dataset.sound]();
+            if (audio()) {
+                const src = ctx.createBufferSource();
+                const gain = ctx.createGain();
+                src.buffer = sample(pad.dataset.kit, pad.dataset.sound);
+                /* cada batida sai um pouco diferente, como numa bateria de verdade */
+                src.playbackRate.value = 0.992 + Math.random() * 0.016;
+                gain.gain.value = 0.9 + Math.random() * 0.1;
+                src.connect(gain);
+                gain.connect(master);
+                gain.connect(room(pad.dataset.kit));
+                src.start();
+            }
             pad.classList.add('hit');
             clearTimeout(pad.hitTimer);
             pad.hitTimer = setTimeout(function () { pad.classList.remove('hit'); }, 140);
@@ -4001,7 +4192,9 @@
         const arabesque = document.querySelector('.lower-arabesques');
         function place() {
             if (!stage.classList.contains('visible')) return;
-            const top = arabesque.getBoundingClientRect().bottom + 6;
+            /* deitado, o enfeite de baixo some para caberem as 4 linhas */
+            const low = window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches;
+            const top = (low ? document.querySelector('.btn-group') : arabesque).getBoundingClientRect().bottom + 6;
             stage.style.setProperty('--top', top + 'px');
             stage.style.setProperty('--avail', Math.max(64, window.innerHeight - top) + 'px');
         }
@@ -4017,7 +4210,7 @@
         btn.addEventListener('click', function () {
             const open = !stage.classList.contains('visible');
             setOpen(open);
-            if (open) play(mainKick);
+            if (open) { warmUp(); play(mainKick); }
         });
 
         /* vários dedos ao mesmo tempo, e deslizar de um botão para outro */
@@ -4155,7 +4348,7 @@
             orchestra: function (f) {   /* cordas: várias vozes, entrada suave */
                 return hold(f, [{ type: 'sawtooth', ratio: 1, detune: -12, level: 1 }, { type: 'sawtooth', ratio: 1, level: 1 },
                     { type: 'sawtooth', ratio: 1, detune: 11, level: 1 }, { type: 'sawtooth', ratio: 0.5, level: 0.8 }],
-                    { peak: 0.08, attack: 0.18, sustain: 1, release: 0.6, cutoff: 2000 });
+                    { peak: 0.12, attack: 0.18, sustain: 1, release: 0.6, cutoff: 2000 });
             },
             synth: function (f) {
                 return hold(f, [{ type: 'square', ratio: 1, detune: -7, level: 1 }, { type: 'square', ratio: 1, detune: 7, level: 1 }],
@@ -4175,7 +4368,9 @@
                 ctx = shared.ctx;
                 if (!master) {
                     master = ctx.createDynamicsCompressor();
-                    master.connect(shared.destination);
+                    const boost = ctx.createGain();
+                    boost.gain.value = 1.7; /* volume do teclado */
+                    master.connect(boost).connect(shared.destination);
                 }
                 if (ctx.state === 'suspended') ctx.resume();
                 return true;
@@ -4319,9 +4514,20 @@
             sharedCtx = new AC();
             sharedMaster = sharedCtx.createGain();
             sharedMaster.gain.value = 1.0;
-            sharedMaster.connect(sharedCtx.destination);
+            /* limitador suave: acordes e várias batidas juntas não distorcem */
+            const pre = sharedCtx.createGain();
+            pre.gain.value = 0.5;
+            const limiter = sharedCtx.createWaveShaper();
+            const curve = new Float32Array(4097);
+            for (let i = 0; i < curve.length; i++) {
+                const x = (i / 2048 - 1) * 2, a = Math.abs(x);
+                curve[i] = Math.sign(x) * (a <= 0.75 ? a : 0.75 + 0.23 * Math.tanh((a - 0.75) / 0.23));
+            }
+            limiter.curve = curve;
+            sharedMaster.connect(pre).connect(limiter);
+            limiter.connect(sharedCtx.destination);
             mixDest = sharedCtx.createMediaStreamDestination();
-            sharedMaster.connect(mixDest);
+            limiter.connect(mixDest);
         }
         if (sharedCtx.state === 'suspended') sharedCtx.resume();
         return { ctx: sharedCtx, destination: sharedMaster };
