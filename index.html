@@ -2323,6 +2323,23 @@
             animation: none !important;
         }
 
+
+        /* Transparência aplicada apenas no centro das imagens de fundo */
+        .lens-photo-overlay,
+        .editing-photo-overlay {
+            -webkit-mask-image: radial-gradient(
+                ellipse 45% 42% at 50% 50%,
+                rgba(0, 0, 0, 0.12) 0%,
+                rgba(0, 0, 0, 0.38) 55%,
+                rgba(0, 0, 0, 1) 100%
+            );
+            mask-image: radial-gradient(
+                ellipse 45% 42% at 50% 50%,
+                rgba(0, 0, 0, 0.12) 0%,
+                rgba(0, 0, 0, 0.38) 55%,
+                rgba(0, 0, 0, 1) 100%
+            );
+        }
     </style>
 <style id="resume-fit">
 /* Currículo sempre inteiro na tela, sem rolagem */
