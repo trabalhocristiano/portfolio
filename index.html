@@ -210,6 +210,7 @@
             }
         }
 
+
         .nebula-wash {
             display: none;
         }
@@ -3063,6 +3064,172 @@
             }
 
             container.appendChild(frag);
+        })();
+
+        /* Estrelas vivas: apagam e acendem devagar de forma aleatória, flutuam e reagem ao toque/mouse */
+        function sparkle(container, stars, glitterParent) {
+            const rnd = function (a, b) { return a + Math.random() * (b - a); };
+            const pointers = new Map();
+            let W = container.clientWidth || window.innerWidth;
+            let H = container.clientHeight || window.innerHeight;
+
+            const data = stars.map(function (star) {
+                star.style.animation = "none";
+                star.style.left = "0px";
+                star.style.top = "0px";
+                star.style.opacity = "0";
+                const size = rnd(2, 3.6);
+                star.style.width = size.toFixed(2) + "px";
+                star.style.height = size.toFixed(2) + "px";
+                return {
+                    fx: rnd(0.02, 0.98), fy: rnd(0.02, 0.98),
+                    t: rnd(0, 1), dur: rnd(5, 11), peak: rnd(0.65, 1), wait: 0,
+                    // flutuação lenta (soma de senos)
+                    ax: rnd(6, 18), ay: rnd(6, 18),
+                    sx: rnd(0.05, 0.14), sy: rnd(0.05, 0.14),
+                    px: rnd(0, 6.28), py: rnd(0, 6.28),
+                    ox: 0, oy: 0, h: 0
+                };
+            });
+            // começa com estrelas em fases diferentes
+            data.forEach(function (d) { d.t = Math.random(); });
+
+            function respawn(d) {
+                d.fx = rnd(0.02, 0.98);
+                d.fy = rnd(0.02, 0.98);
+                d.dur = rnd(5, 11);
+                d.peak = rnd(0.65, 1);
+                d.wait = rnd(0, 3.5);
+                d.t = 0;
+            }
+
+            // Purpurina: partículas brilhantes deixadas no rastro do dedo/mouse
+            const colors = ["255,255,255"];
+            const glitter = [];
+            const glitterLayer = document.createElement("div");
+            glitterLayer.style.cssText = "position:absolute;inset:0;pointer-events:none;overflow:hidden;";
+            for (let g = 0; g < 6; g++) {
+                const el = document.createElement("span");
+                el.style.cssText = "position:absolute;left:0;top:0;border-radius:50%;opacity:0;pointer-events:none;will-change:transform,opacity;";
+                glitterLayer.appendChild(el);
+                glitter.push({ el: el, alive: false, x: 0, y: 0, vx: 0, vy: 0, age: 0, life: 1, size: 2, rate: 10, ph: 0, rot: 0 });
+            }
+            glitterParent.appendChild(glitterLayer);
+            let gi = 0;
+            function emit(x, y) {
+                const g = glitter[gi]; gi = (gi + 1) % glitter.length;
+                const c = colors[(Math.random() * colors.length) | 0];
+                g.alive = true;
+                g.x = x + rnd(-14, 14); g.y = y + rnd(-14, 14);
+                g.vx = rnd(-14, 14); g.vy = rnd(-10, 22);
+                g.age = 0; g.life = rnd(0.7, 1.7);
+                g.size = rnd(1.6, 4.2); g.rate = rnd(9, 26); g.ph = rnd(0, 6.28);
+                g.el.style.width = g.size.toFixed(1) + "px";
+                g.el.style.height = g.size.toFixed(1) + "px";
+                g.el.style.background = "rgb(" + c + ")";
+                g.el.style.boxShadow = "0 0 " + (g.size * 2.2).toFixed(1) + "px " + (g.size * 0.5).toFixed(1) + "px rgba(" + c + ",0.8)";
+            }
+            const lastPt = new Map();
+            function isHidden() { return container.getClientRects().length === 0; }
+            function onMove(e) {
+                if (isHidden()) return;
+                const prev = lastPt.get(e.pointerId);
+                pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                if (e.type === "pointerdown") { lastPt.set(e.pointerId, { x: e.clientX, y: e.clientY }); emit(e.clientX, e.clientY); return; }
+                if (prev) {
+                    const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+                    const dist = Math.hypot(dx, dy);
+                    const step = 36;
+                    const n = Math.min(3, Math.floor(dist / step));
+                    for (let j = 1; j <= n; j++) emit(prev.x + dx * j / n, prev.y + dy * j / n);
+                    if (n > 0) lastPt.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                } else {
+                    lastPt.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                }
+            }
+            function onEnd(e) { pointers.delete(e.pointerId); lastPt.delete(e.pointerId); }
+            window.addEventListener("pointerdown", onMove, { passive: true, capture: true });
+            window.addEventListener("pointermove", onMove, { passive: true, capture: true });
+            window.addEventListener("pointerup", onEnd, { passive: true, capture: true });
+            window.addEventListener("pointercancel", onEnd, { passive: true, capture: true });
+            window.addEventListener("lostpointercapture", onEnd, { passive: true, capture: true });
+            window.addEventListener("touchend", function (e) { if (!e.touches.length) { pointers.clear(); lastPt.clear(); } }, { passive: true, capture: true });
+            window.addEventListener("touchcancel", function () { pointers.clear(); lastPt.clear(); }, { passive: true, capture: true });
+            document.addEventListener("mouseleave", function () { pointers.clear(); });
+            window.addEventListener("blur", function () { pointers.clear(); });
+            function measure() { W = container.clientWidth || window.innerWidth; H = container.clientHeight || window.innerHeight; }
+            window.addEventListener("resize", measure);
+            window.addEventListener("orientationchange", function () { setTimeout(measure, 250); });
+
+            let last = performance.now();
+            let wasHidden = true;
+            function frame(now) {
+                const dt = Math.min(0.1, (now - last) / 1000);
+                last = now;
+                const sec = now / 1000;
+                if (isHidden()) { wasHidden = true; requestAnimationFrame(frame); return; }
+                if (wasHidden) { wasHidden = false; measure(); pointers.clear(); }
+                const radius = Math.max(120, Math.min(W, H) * 0.3);
+
+                for (let i = 0; i < data.length; i++) {
+                    const d = data[i];
+
+                    // ciclo de apagar/acender suave (começa e termina apagada)
+                    if (d.wait > 0) {
+                        d.wait -= dt;
+                    } else {
+                        d.t += dt / d.dur;
+                        if (d.t >= 1) respawn(d);
+                    }
+                    const s = Math.sin(Math.PI * Math.min(1, d.t));
+                    const twinkle = d.wait > 0 ? 0 : d.peak * s * s;
+
+                    // posição base + flutuação lenta
+                    const bx = d.fx * W + Math.sin(sec * d.sx * 6.283 + d.px) * d.ax;
+                    const by = d.fy * H + Math.cos(sec * d.sy * 6.283 + d.py) * d.ay;
+
+                    // reação ao toque: atrai e acende
+                    let tx = 0, ty = 0, k = 0;
+                    pointers.forEach(function (p) {
+                        const dx = p.x - bx, dy = p.y - by;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < radius) {
+                            const kk = Math.pow(1 - dist / radius, 1.5);
+                            if (kk > k) { k = kk; }
+                        }
+                    });
+                    d.ox += (tx - d.ox) * 0.11;
+                    d.oy += (ty - d.oy) * 0.11;
+                    d.h += (k - d.h) * 0.14;
+
+                    const o = Math.min(1, twinkle + d.h * (0.55 + 0.45 * Math.sin(sec * 17 + i * 2.3)));
+                    const st = stars[i].style;
+                    st.opacity = o.toFixed(3);
+                    st.transform = "translate3d(" + (bx + d.ox).toFixed(2) + "px," + (by + d.oy).toFixed(2) + "px,0) scale(" + (0.9 + twinkle * 0.3 + d.h * 1.1).toFixed(3) + ")";
+                }
+                for (let g = 0; g < glitter.length; g++) {
+                    const q = glitter[g];
+                    if (!q.alive) continue;
+                    q.age += dt;
+                    if (q.age >= q.life) { q.alive = false; q.el.style.opacity = "0"; continue; }
+                    q.vy += 18 * dt;
+                    q.x += q.vx * dt; q.y += q.vy * dt;
+                    const f = 1 - q.age / q.life;
+                    const flick = 0.35 + 0.65 * Math.abs(Math.sin(sec * q.rate + q.ph));
+                    q.el.style.opacity = Math.min(1, f * flick * 1.3).toFixed(3);
+                    q.el.style.transform = "translate3d(" + q.x.toFixed(1) + "px," + q.y.toFixed(1) + "px,0) scale(" + (0.6 + flick * 0.7).toFixed(2) + ")";
+                }
+                requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        }
+
+        (function () {
+            const container = document.querySelector(".starfield-twinkle");
+            if (container) {
+                const stars = Array.from(container.querySelectorAll(".random-star"));
+                if (stars.length) sparkle(container, stars, container);
+            }
         })();
 
         (function () {
